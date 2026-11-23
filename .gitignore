@@ -1,0 +1,14 @@
+# 운영체제 및 편집기 임시 파일
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# 로컬 검증 도구 및 임시 작업물
+.work/
+__pycache__/
+
+# 인증정보와 개인 환경 설정
+.env
+.env.*
+!.env.example
