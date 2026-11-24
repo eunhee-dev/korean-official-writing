@@ -7,6 +7,7 @@ Thumbs.db
 # 로컬 검증 도구 및 임시 작업물
 .work/
 __pycache__/
+dist/
 
 # 인증정보와 개인 환경 설정
 .env

@@ -1,5 +1,12 @@
 # 변경 이력
 
+## v1.2.0 — 2026-11-24
+
+- Windows PowerShell과 macOS/Linux Bash의 Global·Local 링크 설치, 상태 조회, 안전한 제거 기능을 추가했다. Windows는 Symbolic Link 실패 시 Junction을 시도한다.
+- `VERSION`을 패키지 버전의 단일 원본으로 정하고, 실행 리소스만 담은 재현 가능한 플러그인 ZIP 생성 도구를 추가했다.
+- 설치·제거·패키징 테스트, 운영체제별 CI, 한국어 설치·업데이트·롤백 문서를 추가했다. 기존 문체 변환 규칙과 평가 데이터는 변경하지 않았다.
+- Windows Codex CLI `0.172.0`에서 Junction Skill 탐색을 실측했다. ChatGPT Work 업로드는 별도 확인이 필요한 항목으로 명시했다.
+
 ## v1.1.0 후보 — 2026-11-24
 
 - 개발 24건을 구조화하고 합성 홀드아웃 16건을 Skill 수정 전 고정했다.

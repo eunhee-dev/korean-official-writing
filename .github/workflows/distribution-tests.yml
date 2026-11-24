@@ -1,0 +1,28 @@
+name: 배포 기능 검증
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 설치·제거·패키징 테스트
+        run: python -m unittest discover -s tests -v
+      - name: 기존 평가 도구 회귀 테스트
+        run: python -m unittest discover -s evals/scripts -p 'test_*.py' -v
+      - name: 개발 데이터셋 검증
+        run: python evals/scripts/evaluate.py validate evals/datasets/development.jsonl
+      - name: 홀드아웃 데이터셋 검증
+        run: python evals/scripts/evaluate.py validate evals/datasets/holdout.jsonl
+      - name: ZIP 생성
+        run: python scripts/package.py
