@@ -1,0 +1,24 @@
+{"id": "T01", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T02", "alerts": [{"kind": "status_candidate", "evidence": "의무"}], "confirmed_errors": [], "human_review_required": true}
+{"id": "T03", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T04", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T05", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T06", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T07", "alerts": [{"kind": "status_candidate", "evidence": "미실시·미확인"}], "confirmed_errors": [], "human_review_required": true}
+{"id": "T08", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T09", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T10", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T11", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T12", "alerts": [{"kind": "unneeded_edit_candidate", "evidence": "이미 적절한 문장 변경"}], "confirmed_errors": [], "human_review_required": true}
+{"id": "T13", "alerts": [{"kind": "status_candidate", "evidence": "확정"}], "confirmed_errors": [], "human_review_required": true}
+{"id": "T14", "alerts": [{"kind": "status_candidate", "evidence": "미실시·미확인"}], "confirmed_errors": [], "human_review_required": true}
+{"id": "T15", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T16", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T17", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T18", "alerts": [{"kind": "status_candidate", "evidence": "추정·가능"}], "confirmed_errors": [], "human_review_required": true}
+{"id": "T19", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T20", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T21", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T22", "alerts": [], "confirmed_errors": [], "human_review_required": true}
+{"id": "T23", "alerts": [{"kind": "inconsistency_note_candidate", "evidence": "합계 확인 표시 없음"}], "confirmed_errors": [], "human_review_required": true}
+{"id": "T24", "alerts": [], "confirmed_errors": [], "human_review_required": true}

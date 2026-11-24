@@ -1,0 +1,17 @@
+{
+  "condition": "과거 Skill 적용, 12개씩 2개 배치; 사례별 독립 호출 아님",
+  "skill_version": "v0.1.0 최초 평가판",
+  "skill_commit": null,
+  "skill_file_sha256": "40ec7ea920b3ba65ccabb798172e041b7fece8f9e8e30fc8e9231da00c41f7e3",
+  "dataset_version": "development-1.1.0 (원문은 evals/test-cases.md)",
+  "dataset_sha256": "6c7986e71d499e44040f948faaffb340036c29d548b5c6f8d50f3b18d7ab8473",
+  "transform_model": "당시 호스트 기본 모델, 정확한 ID 미확인",
+  "model_settings": "미확인",
+  "judge_model": "작성 에이전트 수동 검토",
+  "prompt_version": "당시 지시, 현재 프롬프트와 다름",
+  "executed_at": "2026-11-23 Asia/Seoul",
+  "imported_from": "evals/evaluation-report.md",
+  "source_sha256": "aa1fb2b24d1c7d95c2e5794707fa5dbaf0ed5d2ec8ced000ed679b2b1e802491",
+  "cases": 24,
+  "note": "과거 0~2점 평가; 현재 0~5점과 직접 비교 불가"
+}

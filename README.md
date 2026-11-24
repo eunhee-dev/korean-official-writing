@@ -1,6 +1,6 @@
 # Korean Official Writing Skill
 
-한국어 구어체·비격식 초안을 공공기관 정책·전략 보고서와 공문의 문체로 다듬는 **instruction-only Agent Skill**이다. 초기 버전은 **v0.1.0**이다.
+한국어 구어체·비격식 초안을 공공기관 정책·전략 보고서와 공문의 문체로 다듬는 **instruction-only Agent Skill**이다. 현재 작업판은 **v1.1.0 후보**다. 동일 조건의 A/B/C 비교와 독립 홀드아웃 검증은 아직 미실행이며, 확인된 결과와 한계는 평가 보고서에 기록한다.
 
 문체를 바꾸면서 사실·수치·일정·기관명·추진 상태·불확실성·Markdown 구조를 유지한다. 별도 프로그램, API 키, 런타임 설치 없이 Skill을 읽을 수 있는 에이전트에서 사용한다.
 
@@ -40,13 +40,17 @@
 | `references/style-guide.md` | 8개 분석 항목, 상세 변환 규칙 |
 | `references/examples.md` | 합성 입력·출력 예와 피해야 할 변환 |
 | `references/sources.md` | 공식 자료의 출처·발행일·열람 범위·한계 |
-| `evals/test-cases.md` | 24개 사례와 6개 평가 기준 |
+| `evals/test-cases.md` | 기존 24개 사례와 당시 0~2점 평가 기준 |
+| `evals/datasets/` | 개발 24개·독립 검증용 합성 16개 구조화 사례 |
+| `evals/rubrics/`, `evals/prompts/` | 공통 0~5점 척도와 변환·블라인드 평가 지시 |
+| `evals/scripts/` | 입력 격리, 잠재 오류 검사, 결과 집계·회귀 비교용 개발 도구 |
+| `evals/README.md`, `evals/reports/` | 재현 절차와 새 평가 결과 |
 | `evals/evaluation-report.md` | 실제 출력, 판정, 수정 사항, 미실행 항목 |
 | `AGENTS.md` | 한국어 문서·커밋, 의미 보존, 평가·Git 규칙 |
 | `README.md` | 사용·설치·개발 안내 |
 | `.gitignore`, `.gitattributes` | 로컬 임시 파일 제외, 텍스트 줄바꿈 관리 |
 
-실행용 `scripts/` 디렉터리는 없다. `evals/`는 개발용으로, 일반 문체 변환 시 읽을 필요가 없다.
+Skill 실행용 `scripts/` 디렉터리는 없다. `evals/`의 Python 표준 라이브러리 도구는 개발용이며 일반 문체 변환 시 읽거나 설치할 필요가 없다.
 
 ## 지금 사용하기
 
@@ -124,13 +128,13 @@ Official Prose Mode:
 
 ## 검증과 개발
 
-[평가 사례](evals/test-cases.md)의 24개 입력을 별도 대화 2개에서 실제 변환하여 23개 통과, 1개 실패로 평가했다. 판단 기준이 시간 순서로 약해진 문제를 수정하고 새 대화에서 회귀 사례 4개를 실행하여 모두 통과했다. 최초 24개 전체를 수정 후 재실행한 것은 아니다. [평가 보고서](evals/evaluation-report.md)에 28개 실제 출력과 6개 기준별 점수, 실행 조건·한계를 기록했다.
+[기존 평가 사례](evals/test-cases.md)의 24개 입력을 과거 두 배치에서 실제 변환하여 23개 통과, 1개 실패로 판정했다. 이 기록의 조건과 당시 점수는 [초기 평가 보고서](evals/evaluation-report.md)에 있다. 별도 30개 비교 배치의 결과는 [v1.0 보고서](evals/evaluation-report-v1.md)를 참고한다. 새 평가의 입력, 척도, 중대 오류 판정, 실행 절차 및 실제 수행 범위는 [평가 안내](evals/README.md)와 [v1.1 보고서](evals/reports/v1.1-evaluation.md)에 기록한다. 두 점수 체계를 직접 비교하지 않는다.
 
 Git 커밋은 한국어 Conventional Commits 형식을 사용한다. 변경 파일을 검토한 뒤 논리적인 단위로 명시하여 stage하고 커밋한다. 원격 저장소 생성·연결이나 push는 별도 지시가 있을 때만 한다. 자세한 개발 규칙은 [AGENTS.md](AGENTS.md)를 따른다.
 
 ## 버전 범위와 공개 준비
 
-v0.1.0에는 두 문체 모드, 공개 자료 기반 가이드, 합성 사례와 평가 기록만 포함한다. HWP/HWPX 변환, 문서 구조 생성, 자동 사실검증, 개인별 기억 저장은 구현하지 않는다.
+Skill에는 두 문체 모드와 공개 자료 기반 가이드가 포함된다. 평가 도구와 데이터는 개발 영역에만 둔다. HWP/HWPX 변환, 문서 구조 생성, 자동 사실검증, 개인별 기억 저장은 구현하지 않는다.
 
 다음 버전 후보:
 

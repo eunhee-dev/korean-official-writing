@@ -1,0 +1,19 @@
+{
+  "kind": "existing_artifact_self_diagnostic",
+  "evaluation_date": "2026-11-24 Asia/Seoul",
+  "skill_version_label": "v1.1.0 후보; 출력 생성 시점의 정확한 버전 미확인",
+  "skill_commit_at_review": "512a6f8 및 커밋 전 변경 사항",
+  "dataset_version": "development-1.1.0",
+  "dataset_sha256": "6c7986e71d499e44040f948faaffb340036c29d548b5c6f8d50f3b18d7ab8473",
+  "outputs_sha256": "bdf4efb432c04a419b5ae81fc60510764bf2c582411cacb9d663059a1cf990bb",
+  "skill_file_sha256_at_review": "3c416c69397e176b16d678e2e3259f8ecce2a8d1a69d6c63b7e79dcabe65aa28",
+  "transform_model": null,
+  "model_settings": null,
+  "output_execution_time": null,
+  "output_independent_calls_verified": false,
+  "judge": "동일 작업 에이전트의 자기 진단",
+  "judge_prompt_version": "evaluation-rubric-1.1.0; 독립 평가 아님",
+  "review_file": "diagnostic-review.jsonl",
+  "human_review_required": true,
+  "limitations": "중단된 작업에서 남은 출력 파일이다. 생성 조건은 검증되지 않았으며 점수는 진단용으로, 통제된 A/B/C 측정이 아니다."
+}
