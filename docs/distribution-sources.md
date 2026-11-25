@@ -23,3 +23,10 @@
 - 로컬 설치는 원본 저장소 루트를 링크한다. 이 저장소의 `SKILL.md`가 루트에 있으므로 구조를 변경하지 않고 즉시 갱신되는 링크를 제공할 수 있다.
 - 설치 스크립트가 생성한 링크 옆에 설치 기록을 두어 제거 대상을 제한한다. 기록이 없는 기존 링크를 자동 인수하지 않는다.
 - 플러그인 ZIP은 실행 리소스 허용 목록과 생성된 manifest로 만든다. 로컬 링크 설치와 업로드용 ZIP의 생명주기를 분리한다.
+
+## 2026-11-25 추가 확인
+
+- **공식 안내**: OpenAI, [Upload and submit your plugin](https://developers.openai.com/plugins/deploy/submission), 발행일·게시일 미확인, 2026-11-25 열람. Codex 형식의 `interface`, 목록 표시 필드와 최종 제출 글자 수, `logo`·`composerIcon` 필요 여부를 확인했다.
+- **공식 안내**: OpenAI, [Plugin submission errors](https://developers.openai.com/plugins/deploy/submission-errors), 발행일·게시일 미확인, 2026-11-25 열람. ZIP의 단일 최상위 플러그인 폴더 허용, manifest JSON 타입·필수 필드, 허용 category, skills 경로, 아이콘 형식·크기를 확인했다.
+- **공식 안내**: OpenAI, [Package your plugin](https://developers.openai.com/plugins/build/plugins), 발행일·게시일 미확인, 2026-11-25 열람. 기존 `.codex-plugin/plugin.json` 호환 형식과 독립적인 Agent Skill의 로컬 설치 구조를 구분했다.
+- **프로젝트 자체 검사**: 위 문서의 관련 필수 조건을 `scripts/package.py`에서 검사한다. 실제 플랫폼 업로드·검사·게시 성공을 뜻하지 않는다. ZIP의 개발자 표시는 기존 Git 작성자 이름에 근거하며, 플랫폼 인증 개발자 신원과의 일치는 제출 전 확인 사항이다.
