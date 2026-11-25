@@ -8,5 +8,6 @@
 VERSION text eol=lf
 *.json text eol=lf
 *.jsonl text eol=lf
+*.svg text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf

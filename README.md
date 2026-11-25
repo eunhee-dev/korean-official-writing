@@ -106,7 +106,7 @@ Windows와 macOS 사이에서 사용하려면 각 OS에 Git으로 저장소를 �
 python scripts/package.py
 ```
 
-`dist/korean-official-writing-v1.2.0.zip`이 생성된다. ZIP은 플러그인 호환 구조의 `.codex-plugin/plugin.json`과 `skills/korean-official-writing/` 아래 `SKILL.md`, 세 참고자료, `agents/openai.yaml`만 포함한다. `evals/`, 설치 스크립트, Git 정보, 환경 파일은 포함하지 않는다. 버전의 단일 원본은 [`VERSION`](VERSION)이다. ZIP 내용·참조·민감정보 패턴·무결성을 검사하고 같은 입력에서 같은 ZIP 바이트를 생성한다.
+`dist/korean-official-writing-v1.2.0.zip`이 생성된다. ZIP은 플러그인 호환 구조의 `.codex-plugin/plugin.json`과 `skills/korean-official-writing/` 아래 `SKILL.md`, 세 참고자료, `agents/openai.yaml`과 플러그인 로고 자산 `assets/icon.svg`를 포함한다. `evals/`, 설치 스크립트, Git 정보, 환경 파일은 포함하지 않는다. 버전의 단일 원본은 [`VERSION`](VERSION)이다. ZIP 내용·참조·민감정보 패턴·무결성을 검사하고 같은 입력에서 같은 ZIP 바이트를 생성한다.
 
 이 ZIP은 공식 **Skills only 플러그인** 형식에 맞춘 것이다. 배포 권한이 있는 사용자가 플러그인 포털의 **Upload plugin**에서 ZIP을 올리고 검사·검토·게시한 뒤, ChatGPT Work의 Plugins Directory에서 설치하여 새 대화의 Skill 선택기를 확인한다. 이번 작업에서는 실제 업로드·스캔·설치·게시를 수행하지 않았다. 별도의 ChatGPT Skills **Create → Upload from your computer** 기능도 공식 안내에 있지만, 이 플러그인 ZIP을 해당 화면에서 직접 받는지는 확인되지 않았다. 공개 배포는 소유자의 라이선스 선택과 별도 검토가 필요하다. [공식 문서 확인 기록](docs/distribution-sources.md)에 형식과 한계를 적었다.
 
@@ -142,3 +142,9 @@ python evals/scripts/evaluate.py validate evals/datasets/holdout.jsonl
 - 설치 스크립트는 실행 리소스 확인을 수행하지만 Codex CLI의 인식 자체를 자동으로 확인하지 않는다.
 - 원본 저장소 전체를 링크하므로 `evals/`와 개발 파일도 파일시스템상 링크 아래 보인다. 배포 ZIP은 실행 리소스만 담는다.
 - v1.1의 동조건 A/B/C 독립 평가와 홀드아웃 LLM 실행은 아직 완료되지 않았다. 이번 버전은 문체 변환 성능 향상을 주장하지 않는다.
+
+## v1.2 패키지 검증 보완
+
+Codex 호환 manifest의 필수 표시 항목과 두 아이콘 경로는 Skill의 `agents/openai.yaml`과 별도로 생성·검증한다. 패키지에는 동일한 정사각형 SVG 자산을 `logo`와 `composerIcon`에 사용한다. 저장소의 Git 작성자 이름을 개발자 표시명으로 사용하지만 실제 공개 제출 시 선택한 인증 개발자 신원과 일치하는지는 제출자가 확인해야 한다. Skills only 플러그인에는 확인되지 않은 웹사이트·지원·개인정보 처리방침 URL을 넣지 않았다.
+
+`python -m unittest discover -s tests -v`와 `python scripts/package.py`로 자체 검증을 수행한다. 로컬 검사 통과는 OpenAI 업로드 검사 통과를 뜻하지 않는다. 일반 PowerShell 7에서 링크 설치·제거 전체 테스트를 실행할 때도 임시 홈과 임시 프로젝트만 사용한다. Windows PowerShell 5.1은 이 저장소의 UTF-8 스크립트 실행 지원 대상으로 검증되지 않았으므로 PowerShell 7을 사용한다.
