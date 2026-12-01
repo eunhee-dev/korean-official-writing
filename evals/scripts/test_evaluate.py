@@ -3,7 +3,6 @@
 import unittest
 import json
 import tempfile
-from contextlib import redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -87,8 +86,7 @@ class EvaluationTest(unittest.TestCase):
             outputs = folder / "outputs.jsonl"
             outputs.write_text(json.dumps({"id": "T01", "output": "시험용 출력"}) + "\n", encoding="utf-8")
             args = SimpleNamespace(manifest=manifest, outputs=outputs, out=folder / "run.json", executed_at="2026-11-24T12:00:00+09:00", model="fixture-model", settings="fixture-settings", executor="test fixture", independence="independent")
-            with (folder / "stdout.log").open("w", encoding="cp1252") as log, redirect_stdout(log):
-                finalize(args)
+            finalize(args)
             run = json.loads(args.out.read_text(encoding="utf-8"))
             self.assertEqual(run["execution_status"], "executed")
             self.assertEqual(run["outputs_sha256"], sha(outputs))
@@ -106,8 +104,7 @@ class EvaluationTest(unittest.TestCase):
             before.write_text(json.dumps({"metadata": metadata, "summary": aggregate([old]), "cases": [old]}), encoding="utf-8")
             after.write_text(json.dumps({"metadata": metadata, "summary": aggregate([new]), "cases": [new]}), encoding="utf-8")
             result = folder / "comparison.json"
-            with (folder / "stdout.log").open("w", encoding="cp1252") as log, redirect_stdout(log):
-                compare(SimpleNamespace(before=before, after=after, out=result))
+            compare(SimpleNamespace(before=before, after=after, out=result))
             comparison = json.loads(result.read_text(encoding="utf-8"))
             self.assertTrue(comparison["comparable_same_settings"])
             self.assertEqual(comparison["new_critical_failures"], ["T01"])

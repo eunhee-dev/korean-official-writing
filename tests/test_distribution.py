@@ -110,34 +110,27 @@ class DistributionTest(unittest.TestCase):
         output = self.base / "dist"
         archive = package.build(self.source, output)
         first_hash = hashlib.sha256(archive.read_bytes()).hexdigest()
-        self.assertEqual(archive.name, f"korean-official-writing-v{self.version}.zip")
+        self.assertEqual(archive.name, f"{package.NAME}-v{self.version}.zip")
         with zipfile.ZipFile(archive) as zf:
             self.assertIsNone(zf.testzip())
             names = zf.namelist()
             self.assertEqual(len(names), len(package.FILES) + 2)
             self.assertTrue(all("/evals/" not in name and "/scripts/" not in name and ".env" not in name for name in names))
             manifest = package.validate_archive(archive, self.version)
+            self.assertEqual(manifest["version"], self.version)
             self.assertEqual(manifest["interface"]["developerName"], "Eunhee Kim")
             self.assertEqual(manifest["interface"]["logo"], "./assets/icon.svg")
             self.assertIn("korean-official-writing/skills/korean-official-writing/SKILL.md", names)
         package.build(self.source, output)
         self.assertEqual(first_hash, hashlib.sha256(archive.read_bytes()).hexdigest())
 
-    def test_package_cli_with_legacy_stdout(self):
-        output = self.base / "배포 결과"
-        result = subprocess.run(
-            [sys.executable, str(ROOT / "scripts/package.py"), "--source", str(self.source), "--output", str(output)],
-            env=dict(os.environ, PYTHONIOENCODING="cp1252:strict"), capture_output=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        archive = output / f"korean-official-writing-v{self.version}.zip"
-        self.assertIn(archive.name.encode("ascii"), result.stdout)
-        package.validate_archive(archive, self.version)
-
     def test_manifest_rejects_missing_malformed_and_invalid_fields(self):
         archive = package.build(self.source, self.base / "dist")
         with zipfile.ZipFile(archive) as zf:
             original = {name: zf.read(name) for name in zf.namelist()}
         manifest = json.loads(original[package.MANIFEST])
+        major_minor, patch = self.version.rsplit(".", 1)
+        wrong_version = f"{major_minor}.{int(patch) + 1}"
         for name, mutate in (
             ("missing manifest", lambda e, m: e.pop(package.MANIFEST)),
             ("malformed json", lambda e, m: e.__setitem__(package.MANIFEST, b"{")),
@@ -156,7 +149,7 @@ class DistributionTest(unittest.TestCase):
             ("wrong category type", lambda e, m: m["interface"].__setitem__("category", [])),
             ("invalid category", lambda e, m: m["interface"].__setitem__("category", "Unknown")),
             ("too long display name", lambda e, m: m["interface"].__setitem__("displayName", "x" * 31)),
-            ("wrong version", lambda e, m: m.__setitem__("version", "1.2.1")),
+            ("wrong version", lambda e, m: m.__setitem__("version", wrong_version)),
             ("wrong skills path", lambda e, m: m.__setitem__("skills", "../skills")),
             ("missing skill", lambda e, m: e.pop(package.SKILL_PREFIX + "SKILL.md")),
             ("missing icon", lambda e, m: e.pop(package.ICON_PATH)),

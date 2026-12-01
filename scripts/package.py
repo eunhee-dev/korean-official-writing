@@ -190,7 +190,6 @@ def build(root: Path, out: Path) -> Path:
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=ROOT, help=argparse.SUPPRESS)
     parser.add_argument("--output", type=Path, default=ROOT / "dist")
