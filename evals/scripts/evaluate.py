@@ -48,6 +48,14 @@ def write_json(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
+def print_status(message):
+    try:
+        print(message)
+    except UnicodeEncodeError as exc:
+        # 기존 출력 인코딩을 유지하고 표시할 수 없는 문자만 이스케이프한다.
+        print(message.encode(exc.encoding, errors="backslashreplace").decode(exc.encoding))
+
+
 def validate(args):
     rows = load_jsonl(args.dataset)
     required = {"id", "category", "request", "input", "direction", "must_preserve", "allowed_changes", "forbidden", "criteria", "reference_answer", "origin"}
@@ -60,7 +68,7 @@ def validate(args):
             raise ValueError(f"출처 유형: {row['id']}")
         if row["origin"]["type"] == "public" and not row["origin"].get("url"):
             raise ValueError(f"공개 자료 URL 누락: {row['id']}")
-    print(f"데이터 검증 통과: {len(rows)}건, SHA-256 {sha(args.dataset)}")
+    print_status(f"데이터 검증 통과: {len(rows)}건, SHA-256 {sha(args.dataset)}")
 
 
 def prepare(args):
@@ -98,7 +106,7 @@ def prepare(args):
         "execution": "미실행: 각 TXT를 새 모델 컨텍스트에 개별 전달하고 실제 응답만 outputs.jsonl에 저장",
         "cases": len(rows),
     })
-    print(f"독립 실행용 프롬프트 {len(rows)}개 준비: {out}")
+    print_status(f"독립 실행용 프롬프트 {len(rows)}개 준비: {out}")
 
 
 def finalize(args):
@@ -124,7 +132,7 @@ def finalize(args):
                           "execution_independence": args.independence, "executed_at": args.executed_at,
                           "transform_model": args.model, "model_settings": args.settings,
                           "outputs_sha256": sha(args.outputs)})
-    print(f"실행 메타데이터 기록: {args.out} (호출·출력의 진위는 실행자가 확인해야 합니다)")
+    print_status(f"실행 메타데이터 기록: {args.out} (호출·출력의 진위는 실행자가 확인해야 합니다)")
 
 
 def numbers(text):
@@ -183,7 +191,7 @@ def rules(args):
     results = [{"id": row["id"], "alerts": rule_alerts(cases[row["id"]]["input"], row["output"], cases[row["id"]]), "confirmed_errors": [], "human_review_required": True} for row in outputs]
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in results), encoding="utf-8", newline="\n")
-    print(f"잠재 오류 검사 완료: {len(results)}건, 경고 {sum(len(r['alerts']) for r in results)}건 (확정 오류 0건)")
+    print_status(f"잠재 오류 검사 완료: {len(results)}건, 경고 {sum(len(r['alerts']) for r in results)}건 (확정 오류 0건)")
 
 
 def scored(row):
@@ -233,7 +241,7 @@ def summary(args):
             raise ValueError(f"실제 출력/판정 근거 누락: {r['id']}")
     scored_rows = [scored(r) for r in reviews]
     write_json(args.out, {"metadata": {**run, "judge_model": args.judge, "judge_prompt_version": "judge-1.1.0", "reviewed_utc": dt.datetime.now(dt.timezone.utc).isoformat()}, "summary": aggregate(scored_rows), "cases": scored_rows})
-    print(f"집계 완료: {args.out}")
+    print_status(f"집계 완료: {args.out}")
 
 
 def compare(args):
@@ -259,7 +267,7 @@ def compare(args):
                           "new_critical_failures": [r["id"] for r in changes if r["new_critical"]],
                           "previously_accepted_now_failed": [r["id"] for r in changes if r["previously_accepted_now_failed"]],
                           "substantial_regressions": [r["id"] for r in changes if r["substantial_regression"]], "cases": changes})
-    print(f"비교 완료: {args.out}")
+    print_status(f"비교 완료: {args.out}")
 
 
 def main():

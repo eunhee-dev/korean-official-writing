@@ -123,6 +123,17 @@ class DistributionTest(unittest.TestCase):
         package.build(self.source, output)
         self.assertEqual(first_hash, hashlib.sha256(archive.read_bytes()).hexdigest())
 
+    def test_package_cli_with_legacy_stdout(self):
+        output = self.base / "배포 결과"
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/package.py"), "--source", str(self.source), "--output", str(output)],
+            env=dict(os.environ, PYTHONIOENCODING="cp1252:strict"), capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        version = (self.source / "VERSION").read_text(encoding="utf-8").strip()
+        archive = output / f"korean-official-writing-v{version}.zip"
+        self.assertIn(archive.name.encode("ascii"), result.stdout)
+        package.validate_archive(archive, version)
+
     def test_manifest_rejects_missing_malformed_and_invalid_fields(self):
         archive = package.build(self.source, self.base / "dist")
         with zipfile.ZipFile(archive) as zf:
