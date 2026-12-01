@@ -1,6 +1,6 @@
 # Korean Official Writing Skill
 
-한국어 구어체·비격식 초안을 공공기관 보고서·공문의 문체로 다듬는 instruction-only Agent Skill이다. **v1.2.0**은 문체 변환 규칙을 바꾸지 않고 설치·제거·패키징 도구를 추가한다. 사실·수치·명칭·일정·부정·조건·추진 상태·판단 강도와 Markdown 구조를 보존하며, 원문에 없는 정책·근거를 만들지 않는다.
+한국어 초안을 공공기관 보고서·공문의 문체로 다듬고, 지정 자료를 근거로 보고서 항목을 작성하는 instruction-only Agent Skill이다. 사실·수치·명칭·일정·부정·조건·추진 상태·판단 강도와 Markdown 구조를 보존한다.
 
 ## 지원 환경과 요구사항
 
@@ -108,7 +108,7 @@ Windows와 macOS 사이에서 사용하려면 각 OS에 Git으로 저장소를 �
 python scripts/package.py
 ```
 
-`dist/korean-official-writing-v1.2.0.zip`이 생성된다. ZIP은 플러그인 호환 구조의 `.codex-plugin/plugin.json`과 `skills/korean-official-writing/` 아래 `SKILL.md`, 세 참고자료, `agents/openai.yaml`과 플러그인 로고 자산 `assets/icon.svg`를 포함한다. `evals/`, 설치 스크립트, Git 정보, 환경 파일은 포함하지 않는다. 버전의 단일 원본은 [`VERSION`](VERSION)이다. ZIP 내용·참조·민감정보 패턴·무결성을 검사하고 같은 입력에서 같은 ZIP 바이트를 생성한다.
+`dist/korean-official-writing-v<버전>.zip`이 생성된다. ZIP은 플러그인 호환 구조의 `.codex-plugin/plugin.json`과 `skills/korean-official-writing/` 아래 `SKILL.md`, 세 참고자료, `agents/openai.yaml`과 플러그인 로고 자산 `assets/icon.svg`를 포함한다. `evals/`, 설치 스크립트, Git 정보, 환경 파일은 포함하지 않는다. 버전의 단일 원본은 [`VERSION`](VERSION)이다. ZIP 내용·참조·민감정보 패턴·무결성을 검사하고 같은 입력에서 같은 ZIP 바이트를 생성한다.
 
 이 ZIP은 공식 **Skills only 플러그인** 형식에 맞춘 것이다. 배포 권한이 있는 사용자가 플러그인 포털의 **Upload plugin**에서 ZIP을 올리고 검사·검토·게시한 뒤, ChatGPT Work의 Plugins Directory에서 설치하여 새 대화의 Skill 선택기를 확인한다. 이번 작업에서는 실제 업로드·스캔·설치·게시를 수행하지 않았다. 별도의 ChatGPT Skills **Create → Upload from your computer** 기능도 공식 안내에 있지만, 이 플러그인 ZIP을 해당 화면에서 직접 받는지는 확인되지 않았다. 공개 배포는 소유자의 라이선스 선택과 별도 검토가 필요하다. [공식 문서 확인 기록](docs/distribution-sources.md)에 형식과 한계를 적었다.
 

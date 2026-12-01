@@ -34,6 +34,7 @@ class DistributionTest(unittest.TestCase):
             destination = self.source / relative
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / relative, destination)
+        self.version = (self.source / "VERSION").read_text(encoding="utf-8").strip()
         self.project = self.base / "한글 프로젝트 with space"
         self.project.mkdir()
         self.home = self.base / "fake home"
@@ -109,14 +110,13 @@ class DistributionTest(unittest.TestCase):
         output = self.base / "dist"
         archive = package.build(self.source, output)
         first_hash = hashlib.sha256(archive.read_bytes()).hexdigest()
-        self.assertIn("v1.2.0", archive.name)
+        self.assertEqual(archive.name, f"korean-official-writing-v{self.version}.zip")
         with zipfile.ZipFile(archive) as zf:
             self.assertIsNone(zf.testzip())
             names = zf.namelist()
             self.assertEqual(len(names), len(package.FILES) + 2)
             self.assertTrue(all("/evals/" not in name and "/scripts/" not in name and ".env" not in name for name in names))
-            manifest = package.validate_archive(archive, "1.2.0")
-            self.assertEqual(manifest["version"], "1.2.0")
+            manifest = package.validate_archive(archive, self.version)
             self.assertEqual(manifest["interface"]["developerName"], "Eunhee Kim")
             self.assertEqual(manifest["interface"]["logo"], "./assets/icon.svg")
             self.assertIn("korean-official-writing/skills/korean-official-writing/SKILL.md", names)
@@ -129,10 +129,9 @@ class DistributionTest(unittest.TestCase):
             [sys.executable, str(ROOT / "scripts/package.py"), "--source", str(self.source), "--output", str(output)],
             env=dict(os.environ, PYTHONIOENCODING="cp1252:strict"), capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
-        version = (self.source / "VERSION").read_text(encoding="utf-8").strip()
-        archive = output / f"korean-official-writing-v{version}.zip"
+        archive = output / f"korean-official-writing-v{self.version}.zip"
         self.assertIn(archive.name.encode("ascii"), result.stdout)
-        package.validate_archive(archive, version)
+        package.validate_archive(archive, self.version)
 
     def test_manifest_rejects_missing_malformed_and_invalid_fields(self):
         archive = package.build(self.source, self.base / "dist")
@@ -170,7 +169,7 @@ class DistributionTest(unittest.TestCase):
                 if name not in ("missing manifest", "malformed json"):
                     entries[package.MANIFEST] = json.dumps(data).encode("utf-8")
                 with self.assertRaises(ValueError):
-                    package.validate_entries(entries, "1.2.0")
+                    package.validate_entries(entries, self.version)
 
     @unittest.skipUnless(os.name == "nt", "Windows PowerShell 출력 인코딩 전용")
     def test_powershell_stdout_stderr_utf8_without_system_codepage_change(self):
