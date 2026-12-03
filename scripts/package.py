@@ -147,16 +147,16 @@ def build(root: Path, out: Path) -> Path:
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ValueError("VERSION은 MAJOR.MINOR.PATCH 형식이어야 합니다")
     manifest = {"name": NAME, "version": version,
-                "description": "한국어 초안을 공공기관 보고서·공문 문체로 변환하는 Skill",
+                "description": "한국어 초안을 공공기관 보고서의 개조식 문체로 변환하는 Skill",
                 "author": {"name": "Eunhee Kim"},
                 "skills": "./skills/",
                 "interface": {
-                    "displayName": "Korean Official Writing",
-                    "shortDescription": "한국어 공문서 문체로 초안 다듬기",
-                    "longDescription": "한국어 초안을 공공기관 보고서·공문의 문체로 다듬습니다. 원문의 사실, 수치, 조건, 추진 상태와 판단 강도를 보존합니다. 사실 확인이나 법령 검토는 수행하지 않습니다.",
+                    "displayName": "한국어 보고서 개조식 변환",
+                    "shortDescription": "공공기관 보고서 개조식으로 다듬기",
+                    "longDescription": "한국어 보고서, 경영목표와 추진과제 초안을 개조식으로 다듬습니다. 원문의 사실, 수치, 조건, 추진 상태, 판단 강도와 문서 구조를 보존합니다.",
                     "developerName": "Eunhee Kim",
                     "category": "Productivity",
-                    "capabilities": ["한국어 공문서 문체 변환", "원문 의미와 판단 강도 보존"],
+                    "capabilities": ["한국어 보고서 개조식 변환", "원문 의미와 판단 강도 보존"],
                     "composerIcon": "./" + ICON,
                     "logo": "./" + ICON}}
     prefix = f"{NAME}/"
