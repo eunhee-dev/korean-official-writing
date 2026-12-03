@@ -1,4 +1,4 @@
 interface:
-  display_name: "한국어 공문서 문체 변환"
-  short_description: "의미와 확실성을 보존하며 한국어 초안을 보고서와 공문 문체로 변환"
-  default_prompt: "$korean-official-writing으로 다음 초안을 공문서 문체로 다듬어 주세요."
+  display_name: "한국어 보고서 개조식 변환"
+  short_description: "의미와 판단 강도를 보존하며 한국어 초안을 공공기관 보고서의 개조식 문체로 변환"
+  default_prompt: "$korean-official-writing으로 다음 보고서 초안을 다듬어 주세요."

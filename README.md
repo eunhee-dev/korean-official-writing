@@ -1,6 +1,6 @@
 # Korean Official Writing Skill
 
-한국어 구어체·비격식 초안을 공공기관 보고서·공문의 문체로 다듬는 instruction-only Agent Skill이다. **v1.3.3**은 경영목표·세부 과제의 개조식 병렬 표현과 기준·수단·시점의 배치, 선정 근거의 출처 표현을 보완한다. 사실·수치·명칭·일정·부정·조건·추진 상태·판단 강도와 Markdown 구조를 보존하며, 원문에 없는 정책·근거를 만들지 않는다.
+한국어 구어체·비격식 초안을 공공기관 보고서의 개조식 문체로 다듬는 instruction-only Agent Skill이다. **v2.0.0**부터 스킬을 호출하면 곧바로 개조식으로 다듬는다. 정책·업무보고, 경영목표, 추진과제, 실적·현안 분석에 적용하며 사실·수치·명칭·일정·부정·조건·추진 상태·판단 강도와 Markdown 구조를 보존한다. 서술형 공문·공식 안내·회신은 일반 글쓰기로 요청할 수 있다.
 
 ## 지원 환경과 요구사항
 
@@ -39,7 +39,6 @@ Codex CLI에서 `/skills` 또는 `$korean-official-writing`으로 확인하고 �
 
 ```text
 $korean-official-writing
-Official Prose Mode로 다듬어 줘.
 지원 가능한지는 아직 검토하고 있고, 결과가 나오면 알려 드릴게요.
 ```
 
@@ -121,7 +120,7 @@ python scripts/package.py
 | `SKILL.md`, `references/`, `agents/openai.yaml` | 실행 시 사용하는 Skill 리소스 |
 | `scripts/` | 링크 설치·상태 조회·제거, ZIP 생성 |
 | `tests/` | 배포 기능 테스트 |
-| `evals/` | v1.1 데이터셋, 평가·회귀 도구와 기존 결과 |
+| `evals/` | 개조식 보고서 평가 사례, 평가·회귀 도구와 이전 결과 |
 | `VERSION`, `CHANGELOG.md` | 버전·변경 이력 |
 | `docs/distribution-sources.md` | 공식 문서와 직접 관찰 기록 |
 | `docs/v1.2-verification.md` | 설치·배포 테스트 결과와 미검증 범위 |
