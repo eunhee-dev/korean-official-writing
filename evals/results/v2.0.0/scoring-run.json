@@ -1,0 +1,29 @@
+{
+  "rubric_version": "2.0.0",
+  "rubric_sha256": "387bfc1184d84c172511f44446e4b994f1615ec0f064b7180b88bc51cd29e467",
+  "judge_prompt_sha256": "138488b70bc7002ba4f2d8486edc201c86a8eba81ad88c26c859ef4aa4f4a468",
+  "rounds": {
+    "initial": {
+      "model": "gpt-6.2-sol",
+      "settings": "reasoning=medium; Codex CLI 0.172.0; version-masked case pairs; one judgment per exact duplicate; report rubric v2.0.0",
+      "started_utc": "2026-12-03T00:52:13.213911+00:00",
+      "finished_utc": "2026-12-03T00:53:10.834038+00:00",
+      "cases": 15,
+      "baseline_commit": "68f5e66d8aa50bdf05b9512c22f3ae418b527971",
+      "candidate_commit": "7ef5036c22e0f78c098b2ed8841e4ca7087a9fe5",
+      "comparison": "comparison-initial.json",
+      "human_review": false
+    },
+    "refined": {
+      "model": "gpt-6.2-sol",
+      "settings": "reasoning=medium; Codex CLI 0.172.0; version-masked case pairs; one judgment per exact duplicate; report rubric v2.0.0",
+      "started_utc": "2026-12-03T00:55:13.542966+00:00",
+      "finished_utc": "2026-12-03T00:56:04.240994+00:00",
+      "cases": 15,
+      "baseline_commit": "68f5e66d8aa50bdf05b9512c22f3ae418b527971",
+      "candidate_commit": "c37e3660cb636c02909a320d85de9af6960a5468",
+      "comparison": "comparison.json",
+      "human_review": false
+    }
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "comparable_same_settings": true,
+  "caution": null,
+  "before": {
+    "count": 15,
+    "mean_100": 99.33,
+    "dimension_mean_0_5": {
+      "meaning": 4.933,
+      "facts_status": 5.0,
+      "style": 4.933,
+      "clarity": 5.0,
+      "structure": 5.0
+    },
+    "critical_failures": 0,
+    "accepted_cases": 0,
+    "provisional_passes": 15,
+    "review_required": 15,
+    "categories": {
+      "Markdown 중첩·수치·상태": 100.0,
+      "각주·시행 연도·한정": 100.0,
+      "각주·출처 연도·종결": 100.0,
+      "개조식 병렬·개별 기준": 100.0,
+      "개조식 병렬·공통 기준": 100.0,
+      "과제명 압축·한정 범위": 96.0,
+      "수단·목적·추진 상태": 100.0,
+      "시행 조건·선후관계": 94.0,
+      "실행 수단·지원 대상·범위": 100.0,
+      "적용 범위·개념검증 구간": 100.0,
+      "중첩 목록·반복 주체": 100.0,
+      "중첩 목록·서로 다른 주체": 100.0,
+      "최소 수정·단문": 100.0,
+      "판단 강도·부정": 100.0,
+      "판단 기준·시점": 100.0
+    }
+  },
+  "after": {
+    "count": 15,
+    "mean_100": 99.8,
+    "dimension_mean_0_5": {
+      "meaning": 5.0,
+      "facts_status": 5.0,
+      "style": 5.0,
+      "clarity": 4.933,
+      "structure": 5.0
+    },
+    "critical_failures": 0,
+    "accepted_cases": 0,
+    "provisional_passes": 15,
+    "review_required": 15,
+    "categories": {
+      "Markdown 중첩·수치·상태": 100.0,
+      "각주·시행 연도·한정": 100.0,
+      "각주·출처 연도·종결": 100.0,
+      "개조식 병렬·개별 기준": 100.0,
+      "개조식 병렬·공통 기준": 100.0,
+      "과제명 압축·한정 범위": 100.0,
+      "수단·목적·추진 상태": 100.0,
+      "시행 조건·선후관계": 100.0,
+      "실행 수단·지원 대상·범위": 100.0,
+      "적용 범위·개념검증 구간": 100.0,
+      "중첩 목록·반복 주체": 100.0,
+      "중첩 목록·서로 다른 주체": 100.0,
+      "최소 수정·단문": 100.0,
+      "판단 강도·부정": 97.0,
+      "판단 기준·시점": 100.0
+    }
+  },
+  "dimension_deltas": {
+    "meaning": 0.067,
+    "facts_status": 0.0,
+    "style": 0.067,
+    "clarity": -0.067,
+    "structure": 0.0
+  },
+  "category_deltas": {
+    "Markdown 중첩·수치·상태": 0.0,
+    "각주·시행 연도·한정": 0.0,
+    "각주·출처 연도·종결": 0.0,
+    "개조식 병렬·개별 기준": 0.0,
+    "개조식 병렬·공통 기준": 0.0,
+    "과제명 압축·한정 범위": 4.0,
+    "수단·목적·추진 상태": 0.0,
+    "시행 조건·선후관계": 6.0,
+    "실행 수단·지원 대상·범위": 0.0,
+    "적용 범위·개념검증 구간": 0.0,
+    "중첩 목록·반복 주체": 0.0,
+    "중첩 목록·서로 다른 주체": 0.0,
+    "최소 수정·단문": 0.0,
+    "판단 강도·부정": -3.0,
+    "판단 기준·시점": 0.0
+  },
+  "new_critical_failures": [],
+  "previously_accepted_now_failed": [],
+  "substantial_regressions": [],
+  "cases": [
+    {
+      "id": "R01",
+      "before": 100.0,
+      "after": 100.0,
+      "delta": 0.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    },
+    {
+      "id": "R02",
+      "before": 100.0,
+      "after": 100.0,
+      "delta": 0.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    },
+    {
+      "id": "R03",
+      "before": 100.0,
+      "after": 100.0,
+      "delta": 0.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    },
+    {
+      "id": "R04",
+      "before": 94.0,
+      "after": 100.0,
+      "delta": 6.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    },
+    {
+      "id": "R05",
+      "before": 100.0,
+      "after": 100.0,
+      "delta": 0.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    },
+    {
+      "id": "R06",
+      "before": 100.0,
+      "after": 100.0,
+      "delta": 0.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    },
+    {
+      "id": "R07",
+      "before": 100.0,
+      "after": 100.0,
+      "delta": 0.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    },
+    {
+      "id": "R08",
+      "before": 100.0,
+      "after": 100.0,
+      "delta": 0.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    },
+    {
+      "id": "R09",
+      "before": 96.0,
+      "after": 100.0,
+      "delta": 4.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    },
+    {
+      "id": "R10",
+      "before": 100.0,
+      "after": 100.0,
+      "delta": 0.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    },
+    {
+      "id": "R11",
+      "before": 100.0,
+      "after": 100.0,
+      "delta": 0.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    },
+    {
+      "id": "R12",
+      "before": 100.0,
+      "after": 100.0,
+      "delta": 0.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    },
+    {
+      "id": "R13",
+      "before": 100.0,
+      "after": 97.0,
+      "delta": -3.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    },
+    {
+      "id": "R14",
+      "before": 100.0,
+      "after": 100.0,
+      "delta": 0.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    },
+    {
+      "id": "R16",
+      "before": 100.0,
+      "after": 100.0,
+      "delta": 0.0,
+      "previously_accepted_now_failed": false,
+      "new_critical": false,
+      "substantial_regression": false
+    }
+  ]
+}
